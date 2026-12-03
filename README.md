@@ -79,7 +79,8 @@ with the AntiScam package installed (for example,
 `pip install "linkedin_scraper[antiscam]"`). In PowerShell:
 
 ```powershell
-$env:PYTHONPATH = "C:\path\to\antiscam"
+$env:PYTHONPATH = (Resolve-Path ..\..\antiscam).Path
+python -c "import antiscam; print(antiscam.__file__)"
 python -m pytest test/test_antiscam_e2e.py -q
 ```
 
